@@ -2,24 +2,27 @@
 <!-- ===============================================================
 @file: user-guide.html
 @filepath: dashboard_engine/_framework/_templates/user-guide/user-guide.html
-@version: 2.0.0
-@updated: 2026-11-13 04:51:30 PM CST
+@version: 3.3.0
+@updated: 2026-11-29 05:57:50 PM CST
 @author: Greg Paskal & Claude
 @company: MissionWares®
 @description: The User Guide page type's starting page, founded as user-guide.html at a project's dashboard root (tokens swapped,
   founding refused if any token survives). A FOUNDED file: it belongs to the project from birth and is never
-  overwritten; it carries only identity (the DASH_* variables and the mai-* meta tags) and the User Guide's frame. What the
-  project can do, and how to start each thing, built from _docs/_capabilities/CAPABILITIES.md into user-guide/user-guide-data.js
-  by the type's user-guide-export.js; _framework/_templates/user-guide/user-guide.js draws it. Ask the User Guide (served page only) answers
-  how-to questions from the same data with a model on this Mac, through the Ask part in _framework/_parts/ask/.
+  overwritten; it carries only identity (the DASH_* variables and the mai-* meta tags) and the User Guide's frame, the
+  docs-with-contents layout: the search field (Search, or ask a question) with its Ask button, the Contents rail, the
+  middle column with the answer box and Home, the results or one capability, and the right column. The model that
+  answers is chosen in the answer box and on Home, drawn by the code. What the project can
+  do is built from _docs/_capabilities/CAPABILITIES.md into user-guide/user-guide-data.js by the type's
+  user-guide-export.js; _framework/_templates/user-guide/user-guide.js draws it. Ask the User Guide (served page only)
+  answers from the same data with a model on this Mac, through the Ask part in _framework/_parts/ask/.
   Previewed at the engine home, the unswapped tokens rendering as literal text are the tell that this is the template.
-@tags: template, page-type, guide, capabilities, help, ask, thin-shell, living-dashboard
+@tags: template, page-type, user-guide, capabilities, contents, search, ask, thin-shell, living-dashboard
 @changeLog:
 Date        Author         Version        Description
 ----------  -------------  -------------  --------------------------
-2026-11-13  Greg & Claude  1.0.0          The Guide page type's starting page, harvested from Project-AI-Local guide.html 1.0.1: its styles moved to guide.css, its scripts to the stamped type and the Ask part, page-type identity meta tags, a placeholder question that fits any project
-2026-11-13  Greg & Claude  1.1.0          The User Guide (Greg): the menu, the header and the Ask box say User Guide, and the Ask box offers questions about the project as well as how-to
-2026-11-13  Greg & Claude  2.0.0          Renamed from the guide type to user-guide (Greg: get everything changed over to user guide): the type key, folder, file names, page file user-guide.html, data folder user-guide/, globals DASH_USER_GUIDE and UG_TEMPLATE_VERSION, the ug- class prefix, storage keys and the update the user guide trigger
+2026-11-13  Greg & Claude  1.0.0–2.0.0    [folded 2026-11-29] Harvested from Project-AI-Local guide.html 1.0.1 as the Guide type, named User Guide, renamed user-guide: cards in groups, search, What's new and the Ask the User Guide box
+2026-11-29  Greg & Claude  3.1.1          UserGuide3 (Greg: every project follows the docs-with-contents layout; built and tuned in Project-mAi-Methodology, then founded for all; asked by Project-Electron-NetServant-Forge chat 12): the search field with Ask and the model menu, the starter questions under it, the Contents rail, the middle column (answer box and one capability), the right column, two grips; harvested from Project-mAi-Methodology's user-guide.html 3.1.0
+2026-11-29  Greg & Claude  3.3.0          The search row holds the field and Ask only (Greg: drop the / helper; a model menu in the search is confusing): the / hint, the source line and the model menu leave the frame; user-guide.js 3.3.0 draws the model menu in the answer box and on Home, and takes the same pieces out of a page founded from 3.1.1
 =============================================================== -->
 <html lang="en">
 <head>
@@ -28,7 +31,7 @@ Date        Author         Version        Description
 <meta name="mai-project" content="{{PROJECT_KEY}}">
 <meta name="mai-founded" content="{{FOUNDED_AT}}">
 <meta name="mai-page-type" content="user-guide">
-<meta name="mai-page-template-version" content="2.0.0">
+<meta name="mai-page-template-version" content="3.3.0">
 <title>User Guide</title>
 <link rel="stylesheet" href="_framework/styles.css">
 <link rel="stylesheet" href="_framework/_templates/user-guide/user-guide.css">
@@ -48,34 +51,37 @@ Date        Author         Version        Description
 
 <section id="user-guide">
   <div class="ug-top">
-    <h2>USER GUIDE <span class="tag" id="ug-count">loading</span></h2>
-    <div class="ug-bar">
-      <input id="ug-search" class="ug-search" type="search" placeholder="find a capability (press /)" autocomplete="off" aria-label="Find a capability">
-      <div id="ug-pills" class="ug-pills" role="group" aria-label="Groups"></div>
-    </div>
-  </div>
-
-  <div class="ug-hero">
-    <div class="ug-askbox">
-      <div class="ug-askhead"><h3>ASK THE USER GUIDE</h3><select id="ug-ask-model" aria-label="Model" title="The model that answers; remembered in this browser" hidden></select></div>
-      <p class="ug-sub">Ask how to use something here, or ask about the project, in plain words. A model on this Mac answers from this User Guide and names the capability it used; click a name to open it.</p>
-      <form id="ug-ask" class="ug-ask" autocomplete="off">
-        <input id="ug-ask-q" type="text" placeholder="how do I start something here?" aria-label="Ask the User Guide" disabled>
-        <button type="submit" id="ug-ask-go" class="ug-btn" disabled>Ask</button>
-        <button type="button" id="ug-ask-stop" class="ug-btn stop" hidden>Stop</button>
-      </form>
+    <div class="ug-brand"><span class="ug-brand-name">User Guide</span><span class="ug-tally" id="ug-count">loading</span></div>
+    <form id="ug-find" class="ug-find" role="search" autocomplete="off">
+      <svg class="ug-glass" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <label for="ug-q" class="ug-sr">Search the User Guide</label>
+      <input id="ug-q" class="ug-q" type="search" placeholder="Search the User Guide">
+      <button type="button" id="ug-ask-go" class="ug-ask" disabled>Ask</button>
+    </form>
+    <div class="ug-under">
       <div id="ug-ask-status" class="ug-ask-status" hidden></div>
-      <div id="ug-starters" class="ug-starters"></div>
-      <div id="ug-answers" class="ug-answers" aria-live="polite"></div>
-      <div class="ug-askfoot"><button type="button" id="ug-ask-clear" class="ug-link" hidden>Clear answers</button></div>
+      <div id="ug-starters" class="ug-starters" hidden></div>
     </div>
-    <div id="ug-new" class="ug-new"></div>
   </div>
 
-  <div id="ug-groups"></div>
-  <div id="ug-none" class="ug-none" hidden></div>
+  <div class="ug-layout" id="ug-layout">
+    <div id="ug-contents" class="ug-contents" role="navigation" aria-label="Contents">
+      <div class="ug-lbl">Contents</div>
+      <div id="ug-toc"></div>
+      <div id="ug-none" class="ug-none" hidden></div>
+      <div id="ug-legend" class="ug-legend"></div>
+    </div>
+    <div class="ug-grip" id="ug-grip-left" role="separator" aria-orientation="vertical" aria-label="Resize the Contents column" aria-controls="ug-contents" tabindex="0"></div>
+    <div class="ug-center" id="ug-center">
+      <div id="ug-answer" class="ug-answer" aria-live="polite" hidden></div>
+      <article id="ug-main" class="ug-main"></article>
+    </div>
+    <div class="ug-grip" id="ug-grip-right" role="separator" aria-orientation="vertical" aria-label="Resize the right column" aria-controls="ug-side" tabindex="0"></div>
+    <aside id="ug-side" class="ug-side" aria-label="About this capability"></aside>
+  </div>
 
   <div class="ug-foot">
+    <div id="ug-new" class="ug-new"></div>
     <details><summary>Rules for using these</summary><ul id="ug-rules"></ul></details>
     <details><summary>Open threads (not finished yet)</summary><ul id="ug-threads"></ul></details>
   </div>

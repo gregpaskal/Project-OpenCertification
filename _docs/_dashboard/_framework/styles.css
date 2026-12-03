@@ -1,8 +1,8 @@
 /* ===============================================================
 @file: styles.css
 @filepath: dashboard_engine/_framework/styles.css
-@version: 1.8.0
-@updated: 2026-11-17 04:41:38 PM CST
+@version: 1.9.0
+@updated: 2026-11-29 11:01:58 AM CST
 @author: Greg Paskal & Claude
 @company: MissionWares®
 @description: The dashboard's shared design system — one token
@@ -29,6 +29,7 @@ Date        Author         Version        Description
 2026-10-26  Greg & Claude  1.6.0          The Lanes page (engine 2.7.0)
 2026-11-12  Greg & Claude  1.7.0          Page order (engine 2.8.0): the ARRANGE button, the menu's spaces, lines and headings, and the arranger's rows, grip and buttons
 2026-11-17  Greg & Claude  1.8.0          Links in the PAGES menu (engine 2.10.0): the out mark, the arranger's link row (title, address, tab), a bad address, the arranger's message line
+2026-11-29  Greg & Claude  1.9.0          The zoom menu (engine 2.11.0): .zoomsel retired with the native select; .zoomctl, .zoombtn, .zoommenu and .zoomopt draw the engine's own button and popover, in the header's corner or the legacy nav
 =============================================================== */
 :root{
   --bg:#0B0E14; --panel:#111622; --hair:#232B3D;
@@ -131,10 +132,21 @@ footer{padding:18px 28px; border-top:1px solid var(--hair);
    purpose: later rules win where they overlap the base rules
    above, exactly as the injected <style> once did.
    =============================================================== */
-.zoomsel{background:var(--panel); color:var(--dim); border:1px solid var(--hair);border-radius:5px; padding:2px 4px; font:inherit; font-size:9px; letter-spacing:1px; cursor:pointer;}
-nav .zoomsel{width:100%; font-size:10px; padding:4px 6px;}
-header .zoomsel{position:absolute; right:18px; bottom:6px;}
-.zoomsel:hover{color:var(--cyan); border-color:var(--cyan);}
+.zoomctl{position:relative; display:inline-block;}
+header .zoomctl{position:absolute; right:18px; bottom:6px; z-index:50;}
+nav .zoomctl{display:block;}
+.zoombtn{background:var(--panel); color:var(--dim); border:1px solid var(--hair); border-radius:5px; padding:2px 6px; font:inherit; font-size:9px; letter-spacing:1px; cursor:pointer;}
+.zoombtn::after{content:" \25BE";}
+nav .zoombtn{width:100%; font-size:10px; padding:4px 6px; text-align:left;}
+.zoombtn:hover, .zoombtn[aria-expanded="true"]{color:var(--cyan); border-color:var(--cyan);}
+.zoombtn:focus-visible, .zoomopt:focus-visible{outline:2px solid var(--cyan); outline-offset:1px;}
+.zoommenu{position:absolute; right:0; top:calc(100% + 4px); min-width:100%; background:var(--panel); border:1px solid var(--hair); border-radius:6px; padding:3px; box-shadow:0 6px 20px rgba(0,0,0,0.45); display:flex; flex-direction:column; gap:1px;}
+.zoommenu[hidden]{display:none;}
+nav .zoommenu{left:0; right:auto;}
+.zoomopt{background:none; border:0; border-radius:4px; color:var(--ink); font:inherit; font-size:10px; letter-spacing:1px; padding:4px 10px; text-align:right; cursor:pointer; white-space:nowrap;}
+.zoomopt:hover, .zoomopt:focus{background:rgba(63,216,232,0.12); color:var(--cyan); outline:none;}
+.zoomopt[aria-checked="true"]{color:var(--cyan);}
+.zoomopt[aria-checked="true"]::before{content:"\2713  ";}
 .statuskey{display:flex; justify-content:flex-end; gap:16px; font-size:9px;letter-spacing:1px; color:var(--dim);}
 .hrow2{display:flex; align-items:baseline;}
 .hrow2 .statuskey{flex:1 1 auto; justify-content:center; margin-right:78px;}

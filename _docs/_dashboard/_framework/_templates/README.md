@@ -1,8 +1,8 @@
 <!-- ===============================================================
 @file: README.md
 @filepath: dashboard_engine/_framework/_templates/README.md
-@version: 1.9.0
-@updated: 2026-11-17 01:27:17 PM CST
+@version: 1.10.0
+@updated: 2026-11-29 11:14:32 AM CST
 @author: Greg Paskal & Claude
 @company: MissionWares®
 
@@ -32,6 +32,7 @@ Date        Author         Version        Description
 2026-11-14  Greg & Claude  1.7.0          The Test Results page type joins (harvested from Automation-JAV-Framework's Results page; Greg: add the Results page, call it Test Results): both trees, BUILT DATA (data the project's own code writes) and Page identity (TR_TEMPLATE_VERSION) follow
 2026-11-17  Greg & Claude  1.8.0          The Backlog page type joins, the first type every project founds (need: required; Greg: every project has a dashboard, every backlog item a BL- number, groups optional): both trees and Page identity (BL_TEMPLATE_VERSION) follow
 2026-11-17  Greg & Claude  1.9.0          The Completed page type joins, required beside Backlog (Greg, asked by Automation-JAV-AIModels chat 01): both trees and Page identity (CP_TEMPLATE_VERSION) follow
+2026-11-29  Greg & Claude  1.10.0         The user-guide type 3.1.1 (Greg: every project follows the docs-with-contents layout): its tree line names the Contents, one capability at a time and Ask in the search field
 =============================================================== -->
 
 # README.md
@@ -136,7 +137,7 @@ dashboard_engine/
             ├── template.yaml
             ├── README.md
             ├── user-guide.html   the starting page
-            ├── user-guide.js     cards, search, What's new, Ask the User Guide
+            ├── user-guide.js     Contents, one capability at a time, search and Ask in one field, the columns
             ├── user-guide.css    its one stylesheet
             ├── user-guide-export.js   builds the data from CAPABILITIES.md
             └── example/
@@ -272,4 +273,4 @@ Types are harvested, never invented: a page earns a place here by working in a r
 
 ---
 
-*README.md v1.9.0*
+*README.md v1.10.0*

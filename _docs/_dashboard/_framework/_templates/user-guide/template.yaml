@@ -1,8 +1,8 @@
 # ===============================================================
 # @file: template.yaml
 # @filepath: dashboard_engine/_framework/_templates/user-guide/template.yaml
-# @version: 2.0.0
-# @updated: 2026-11-13 04:51:30 PM CST
+# @version: 3.4.0
+# @updated: 2026-11-29 07:33:31 PM CST
 # @author: Greg Paskal & Claude
 # @company: MissionWares®
 # @description: The User Guide page type (key user-guide), in the form AiAssist and a chat read: its identity, the shared part it uses, the
@@ -15,13 +15,17 @@
 # 2026-11-13  Greg & Claude  1.0.0          The Guide page type: one per project, uses the Ask part, two founding questions, stamped folder, two founded files, data built by guide-export.js, schema 1.0.0
 # 2026-11-13  Greg & Claude  1.1.0          Named User Guide (Greg: a searchable, AI integrated guide to using the project's tools and processes, and to asking about the project); the type key stays guide; templateVersion 1.1.0
 # 2026-11-13  Greg & Claude  2.0.0          Renamed from the guide type to user-guide (Greg: get everything changed over to user guide): the type key, folder, file names, page file user-guide.html, data folder user-guide/, globals DASH_USER_GUIDE and UG_TEMPLATE_VERSION, the ug- class prefix, storage keys and the update the user guide trigger
+# 2026-11-29  Greg & Claude  3.1.1          UserGuide3 (Greg: every project follows the docs-with-contents layout; built and tuned in Project-mAi-Methodology, then founded for all; asked by Project-Electron-NetServant-Forge chat 12): the Contents rail, one capability at a time, the right column, Ask in the search field; data schema 1.1.0 (additive: status, before, steps, next, proven, notConfirmed, issue); harvestedFrom names the build; templateVersion 3.1.1
+# 2026-11-29  Greg & Claude  3.2.0          Search marks and the versions line in the foot (asked by Project-Electron-NetServant-Forge chat 12 for Greg); the starting page and the data schema unchanged, so pages founded from 3.1.1 take it at Launch; templateVersion 3.2.0
+# 2026-11-29  Greg & Claude  3.3.0          The front door and real search results (Greg: get it right; drop the / helper; no model menu in the search): Home, the results list, the model menu in the answer box; the starting page 3.3.0 drops the / hint, the source line and the model menu, and 3.3.0's code takes them out of a 3.1.1 page; CAPABILITIES.md holds no numbers: export 4.0.0 numbers the capabilities in reading order, gives each its heading's anchor, resolves Before and Next by title or link, and keeps the file's Contents list (Greg: let the rendering do the numbering); data schema 1.2.0, additive (slug); templateVersion 3.3.0
+# 2026-11-29  Greg & Claude  3.4.0          Two columns and the pager in one row (Greg: is anything in the right column helpful, give its room to the content; < Prev and Next > at the ends, the title beside it, wrapping, much smaller): How sure we are under the status badge, Ask Claude, Or run and the pages in one row above the pager, Home's counts at its foot; a founded frame's right column is hidden, so no page needs founding again; code and styles only, the starting page and the data schema unchanged; templateVersion 3.4.0
 # ===============================================================
 type: user-guide
 title: User Guide
 need: optional
-templateVersion: 2.0.0
-description: A searchable, AI integrated user guide to the project's tools and processes, built from its CAPABILITIES.md, for coming back after time away; Ask the User Guide answers how-to questions and questions about the project from a model on this Mac.
-harvestedFrom: Project-AI-Local, _docs/_dashboard/guide.html 1.0.1, guide.js 1.0.1, _tools/guide-export.js 1.0.1 (2026-11-04)
+templateVersion: 3.4.0
+description: A searchable, AI integrated user guide to the project's tools and processes, built from its CAPABILITIES.md, for coming back after time away; Home, the front door; a Contents rail numbered in reading order by group; one capability at a time with its status, steps and what comes before and next; and one field whose results show the line that matched, highlighted, or that asks a model on this Mac; the foot names the versions it was built from.
+harvestedFrom: 'Project-AI-Local, _docs/_dashboard/guide.html 1.0.1, guide.js 1.0.1, _tools/guide-export.js 1.0.1 (2026-11-04); the 3.x layout from Project-mAi-Methodology, user-guide.html 3.1.0, user-guide/user-guide.js 3.1.0, user-guide.css 3.1.1, user-guide-export.js 3.0.0 (2026-11-29), mocked up from Project-Electron-NetServant-Forge''s guide'
 
 # One User Guide per project: the page file is user-guide.html and its data folder user-guide/.
 repeatable: false
@@ -35,7 +39,7 @@ ask:
   - key: about
     question: Who is the User Guide for, in one sentence (it finishes "You are the User Guide for ...")? Default - this project, a searchable guide to using its tools and processes, for the reader coming back after time away or with a question about the project.
   - key: groups
-    question: Should the capabilities be grouped (each group a name and a one-line blurb, and each capability a "Guide group" bullet in CAPABILITIES.md), or shown as one list?
+    question: Should the capabilities be grouped in the Contents (each group a name and a one-line blurb, and each capability a "Guide group" bullet in CAPABILITIES.md), or shown as one list?
 
 # STAMPED: this whole folder is copied to _docs/_dashboard/_framework/_templates/user-guide/ at every Launch, in every project,
 # used or not. Never edited in a project; readable over the wire, never written by it (the fixed refusals).
@@ -65,8 +69,12 @@ build:
 data:
   file: user-guide/user-guide-data.js
   global: DASH_USER_GUIDE
-  schema: 1.0.0
+  schema: 1.2.0
   fields:
+    - name: schema
+      type: string
+      required: false
+      means: the data's schema version, 1.2.0 since user-guide-export.js 4.0.0 (1.1.0 since 3.0.0); absent means 1.0.0
     - name: source
       type: string
       required: true
@@ -110,7 +118,7 @@ data:
     - name: sections
       type: list
       required: true
-      means: 'each capability { n, id, title, use, useLabel?, group, say, run, pages, fields: [{ label, text }] }'
+      means: 'each capability { n, slug, id, title, use, useLabel?, group, say, run, pages, fields: [{ label, text }], status, before, steps, next, proven, notConfirmed, issue }; since 1.1.0: status (proven, recorded, gaps or null; the Status label, else gaps with a Not confirmed line, proven with a Proven line alone), before (capability numbers), steps (strings, the numbered sub-bullets under Steps), next (a capability number or null), proven, notConfirmed and issue (the Proven, Not confirmed and Known issue lines, or null); these labels leave fields; since 1.2.0: n is given by the export in reading order (group by group, file order inside), slug is the heading''s anchor as GitHub writes it, id is cap-<slug>, and before and next carry those numbers, resolved from titles or links'
     - name: rules
       type: list
       required: false

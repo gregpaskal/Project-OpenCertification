@@ -1,8 +1,8 @@
 // ===============================================================
 // @file: dashboard.js
 // @filepath: dashboard_engine/_framework/dashboard.js
-// @version: 2.10.0
-// @updated: 2026-11-17 04:41:38 PM CST
+// @version: 2.11.0
+// @updated: 2026-11-29 11:01:58 AM CST
 // @author: Greg Paskal & Claude
 // @company: MissionWares®
 // @description: Shared site behavior for the living dashboard —
@@ -60,12 +60,13 @@
 // 2026-11-12  Greg & Claude  2.8.0          PAGE ORDER (Greg: sortable pages, spacing and dividers the user sets, remembered): ARRANGE on the PAGES heading opens the arranger (drag or up/down, + SPACE, + LINE, + HEADING, DONE/CANCEL/RESET); the layout is kept per project in browser storage and laid over the manifest at every render (new pages join at the end, removed ones drop); Lanes takes part; runtime ENGINE_VERSION synced
 // 2026-11-14  Greg & Claude  2.9.0          THE TOOLS PHRASE ON THE STRIP (Greg, AiAssist chat 36): a tools cell beside methodology and dashboard, from stamp-data.js toolsPhrase (written by AiAssist at Launch), repainted with the stamp; runtime ENGINE_VERSION synced
 // 2026-11-17  Greg & Claude  2.10.0         LINKS IN THE PAGES MENU (Greg, chat 15: shortcuts like the mAi Lab, each dashboard its own): + LINK in ARRANGE, between + LINE and + HEADING; a link has a title, an address (http or https only) and a tab (new or this); it moves like any item, and renaming it or changing its address or tab never moves it (each link keeps a fixed id); kept with the layout in this browser; RESET asks a second click when links would be lost; runtime ENGINE_VERSION synced
+// 2026-11-29  Greg & Claude  2.11.0         THE ZOOM MENU (Greg, chat 15: at 100% and 125% the zoom dropdown closed the moment it opened; at 150% and 175% it did not): the native select is replaced by the engine's own menu, a button showing the level and a popover of the four levels drawn inside the page, so no browser popup is placed under the page's CSS zoom; mouse and keyboard (arrows, Home, End, Enter, Space, Esc), closes on a click elsewhere; the same saved setting (mai-dash-zoom); runtime ENGINE_VERSION synced
 // ===============================================================
 
 (function () {
   // The engine announces itself — type DASH_ENGINE_VERSION in the
   // browser console to verify which engine a page is running.
-  var ENGINE_VERSION = '2.10.0';
+  var ENGINE_VERSION = '2.11.0';
   // 1.28.1: this page's birth moment — the line between replayed
   // history (older, never reloads) and live news (may reload).
   var PAGE_BOOT_MS = Date.now();
@@ -126,8 +127,7 @@
     // of the viewport and the shell would clip. The zoom owner
     // compensates: height = 10000/z vh (z=150 → 66.67vh → 100% real).
     document.body.style.height = (10000 / parseFloat(z)) + 'vh';
-    var sel = document.querySelector('.zoomsel');
-    if (sel) { sel.value = String(z); }
+    paintZoom(String(z));
     writeSaved(z);
   }
 
@@ -1495,6 +1495,9 @@
   // --- Zoom control (a quiet dropdown — Greg's tuning, 2026-07-30:
   // this setting rarely changes, so it stays small and out of the
   // way; the choice persists across pages and reopens as before) ---
+  // 2.11.0, THE ZOOM MENU (Greg, chat 15): a native <select> draws its popup outside the page, and under the body's
+  // CSS zoom the browser placed it so the opening click also picked an item and closed it, at 100% and 125% only.
+  // The menu is now the engine's own: a button and a popover inside the page, scaled with everything else.
   function renderChips() {
     // Shell pages: the control sits small in the header's corner,
     // just above the NOW strip's timestamp (Greg's placement).
@@ -1502,16 +1505,69 @@
     const mount = shellNavEl ? document.querySelector('header')
                              : document.getElementById('view-mount');
     if (!mount) return;
-    const sel = document.createElement('select');
-    sel.className = 'zoomsel';
+    const wrap = document.createElement('div');
+    wrap.className = 'zoomctl';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'zoombtn';
+    btn.setAttribute('aria-haspopup', 'menu');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.title = 'Page zoom, kept for every page in this browser';
+    const menu = document.createElement('div');
+    menu.className = 'zoommenu';
+    menu.setAttribute('role', 'menu');
+    menu.setAttribute('aria-label', 'Page zoom');
+    menu.hidden = true;
     LEVELS.forEach(function (z) {
-      const o = document.createElement('option');
-      o.value = z; o.textContent = z + '%';
-      sel.appendChild(o);
+      const o = document.createElement('button');
+      o.type = 'button';
+      o.className = 'zoomopt';
+      o.setAttribute('role', 'menuitemradio');
+      o.setAttribute('data-z', z);
+      o.textContent = z + '%';
+      o.addEventListener('click', function () { close(true); applyZoom(parseInt(z, 10)); });
+      menu.appendChild(o);
     });
-    sel.value = String(readSaved());
-    sel.addEventListener('change', function () { applyZoom(parseInt(sel.value, 10)); });
-    mount.appendChild(sel);
+    function opts() { return Array.prototype.slice.call(menu.querySelectorAll('.zoomopt')); }
+    function open() {
+      menu.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+      const cur = opts().filter(function (o) { return o.getAttribute('aria-checked') === 'true'; })[0] || opts()[0];
+      cur.focus();
+      document.addEventListener('pointerdown', outside, true);
+    }
+    function close(refocus) {
+      if (menu.hidden) return;
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+      document.removeEventListener('pointerdown', outside, true);
+      if (refocus) { btn.focus(); }
+    }
+    function outside(e) { if (!wrap.contains(e.target)) { close(false); } }
+    btn.addEventListener('click', function () { if (menu.hidden) { open(); } else { close(true); } });
+    btn.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(); } });
+    menu.addEventListener('keydown', function (e) {
+      const list = opts();
+      const i = list.indexOf(document.activeElement);
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); return; }
+      if (e.key === 'Tab') { close(false); return; }
+      var next = null;
+      if (e.key === 'ArrowDown') { next = list[(i + 1) % list.length]; }
+      if (e.key === 'ArrowUp') { next = list[(i - 1 + list.length) % list.length]; }
+      if (e.key === 'Home') { next = list[0]; }
+      if (e.key === 'End') { next = list[list.length - 1]; }
+      if (next) { e.preventDefault(); next.focus(); }
+    });
+    wrap.appendChild(btn);
+    wrap.appendChild(menu);
+    mount.appendChild(wrap);
+    paintZoom(String(readSaved()));
+  }
+  // The button names the level in force; the menu marks it
+  function paintZoom(z) {
+    var btn = document.querySelector('.zoombtn');
+    if (btn) { btn.textContent = z + '%'; btn.setAttribute('aria-label', 'Page zoom ' + z + '%'); }
+    Array.prototype.forEach.call(document.querySelectorAll('.zoomopt'), function (o) { o.setAttribute('aria-checked', o.getAttribute('data-z') === z ? 'true' : 'false'); });
   }
 
   // --- THE WIRE — Phase 1, page side --------------------------------

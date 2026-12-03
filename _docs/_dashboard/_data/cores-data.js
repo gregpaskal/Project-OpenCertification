@@ -2,18 +2,18 @@ window.DASH_CORES = {
   "cores" : [
     {
       "file" : "TD_mAi_Core_01_Prime_Directive.md",
-      "updated" : "2026-11-08 12:30:00 PM CST",
-      "version" : "2.6.1"
+      "updated" : "2026-11-20 09:58:09 AM CST",
+      "version" : "2.7.0"
     },
     {
       "file" : "TD_mAi_Core_02_Session_Protocol.md",
-      "updated" : "2026-11-17 08:13:40 AM CST",
-      "version" : "3.6.0"
+      "updated" : "2026-11-20 09:58:09 AM CST",
+      "version" : "3.7.0"
     },
     {
       "file" : "TD_mAi_Core_03_Handoff_Protocol.md",
-      "updated" : "2026-11-08 02:17:50 PM CST",
-      "version" : "3.0.1"
+      "updated" : "2026-11-20 09:58:09 AM CST",
+      "version" : "3.0.2"
     },
     {
       "file" : "TD_mAi_Core_04_Code_Delivery_Standards.md",
@@ -27,13 +27,13 @@ window.DASH_CORES = {
     },
     {
       "file" : "TD_mAi_Core_06_Project_Context_System.md",
-      "updated" : "2026-11-17 08:13:40 AM CST",
-      "version" : "4.9.0"
+      "updated" : "2026-11-29 08:06:12 PM CST",
+      "version" : "4.10.0"
     },
     {
       "file" : "TD_mAi_Core_07_Recovery_Procedures.md",
-      "updated" : "2026-11-08 02:45:53 PM CST",
-      "version" : "3.1.1"
+      "updated" : "2026-11-20 09:58:09 AM CST",
+      "version" : "3.2.0"
     },
     {
       "file" : "TD_mAi_Core_08_Workflow_Shortcuts.md",
@@ -62,8 +62,8 @@ window.DASH_CORES = {
     },
     {
       "file" : "TD_mAi_Core_13_Automation_Practices.md",
-      "updated" : "2026-11-08 02:45:53 PM CST",
-      "version" : "1.11.1"
+      "updated" : "2026-11-20 01:28:38 PM CST",
+      "version" : "1.12.0"
     },
     {
       "file" : "TD_mAi_Core_14_AI_Integration_Instrumentation.md",
@@ -77,16 +77,16 @@ window.DASH_CORES = {
     },
     {
       "file" : "TD_mAi_Core_16_Living_Dashboard.md",
-      "updated" : "2026-11-17 08:13:40 AM CST",
-      "version" : "2.2.0"
+      "updated" : "2026-11-29 08:15:59 PM CST",
+      "version" : "2.3.0"
     }
   ],
   "methodology" : {
-    "bytes" : 281234,
-    "lines" : 3927,
-    "phrase" : "Expand-More-Sound",
-    "sha256" : "5031fb3f648d7e3e1432493ae8f405015267fa1d5bc4c022391ebdd6402557ad"
+    "bytes" : 283660,
+    "lines" : 3946,
+    "phrase" : "Punch-Polar-Zero",
+    "sha256" : "add4effe89e552d383a19630af9fd52b5a455d2d1bcef0799cba6d8e40612849"
   },
-  "sourceCurrentAsOf" : "2026-11-17 08:13:40 AM CST",
+  "sourceCurrentAsOf" : "2026-11-29 08:15:59 PM CST",
   "v" : 1
 };
