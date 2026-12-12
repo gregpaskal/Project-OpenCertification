@@ -1,8 +1,8 @@
 # ===============================================================
 # @file: .gitignore
 # @filepath: .gitignore
-# @version: 5.3
-# @updated: 2026-11-10 07:34:09 PM CST
+# @version: 5.4
+# @updated: 2026-12-04 09:37:46 PM CST
 # @author: Greg Paskal
 # @company: MissionWares
 #
@@ -51,6 +51,7 @@
 # 2026-05-10  G. Paskal       5.1      Added AI Assist generated files
 # 2026-05-28  G. Paskal       5.2      Assws additional generated file rule
 # 2026-11-10  G. Paskal       5.3      Added mAi Lab run history
+# 2026-12-04  Greg & Claude   5.4      Added mAi Lab installed agent programs; keep the Lab's install files
 # ===============================================================
 
 
@@ -153,3 +154,5 @@ allure-results
 # 13 - MAI LAB
 # ---------------------------------------------------------------
 _lab_record/
+agents/*/program/
+!_docs/_loading_door/installs/

@@ -37,8 +37,8 @@ window.DASH_CORES = {
     },
     {
       "file" : "TD_mAi_Core_08_Workflow_Shortcuts.md",
-      "updated" : "2026-11-17 08:13:40 AM CST",
-      "version" : "5.2.1"
+      "updated" : "2026-12-09 11:12:23 PM CST",
+      "version" : "5.3.0"
     },
     {
       "file" : "TD_mAi_Core_09_AI_Directive_Mission_Guide.md",
@@ -82,11 +82,11 @@ window.DASH_CORES = {
     }
   ],
   "methodology" : {
-    "bytes" : 283660,
-    "lines" : 3946,
-    "phrase" : "Punch-Polar-Zero",
-    "sha256" : "add4effe89e552d383a19630af9fd52b5a455d2d1bcef0799cba6d8e40612849"
+    "bytes" : 284039,
+    "lines" : 3947,
+    "phrase" : "West-Brisk-Useful",
+    "sha256" : "f9638bbff8900b4123a30c0e249fa8f1eb70ca4fa73c75ffcfb2fa247117ba23"
   },
-  "sourceCurrentAsOf" : "2026-11-29 08:15:59 PM CST",
+  "sourceCurrentAsOf" : "2026-12-09 11:12:23 PM CST",
   "v" : 1
 };
